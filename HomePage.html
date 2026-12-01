@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto Service Tracker</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen">
+
+    <!-- Header -->
+    <header class="bg-gray-700">
+        <div class="px-6 py-4">
+            <h1 class="text-3xl font-bold text-white">AutoService Tracker</h1>
+        </div>
+        <!-- Navigation -->
+        <nav class="bg-gray-300 border-b border-gray-400 text-black">
+            <ul class="flex text-xl">
+                <li>
+                    <a href="HomePage.html"
+                        class="block px-6 py-3 bg-white border-r border-gray-400 font-bold">
+                        Home
+                    </a>
+                </li>
+
+                <li>
+                    <a href="ExplorePage.html"
+                        class="block px-6 py-3 hover:bg-gray-200">
+                        Explore
+                    </a>
+                </li>
+
+                <li>
+                    <a href="MyGaragePage.html"
+                        class="block px-6 py-3 hover:bg-gray-200">
+                        My Garage
+                    </a>
+                </li>
+
+                <li>
+                    <a href="AddVehiclePage.html"
+                        class="block px-6 py-3 hover:bg-gray-200">
+                        Add Vehicle
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto p-6">
+
+        <!-- Welcome -->
+        <section class="mb-8">
+            <h2 class="text-5xl font-bold mb-6">
+                Welcome to AutoService Tracker
+            </h2>
+
+            <p class="text-2xl leading-relaxed max-w-5xl">
+                AutoService Tracker keeps your vehicle information in one place:
+                your vehicles, their mileage, maintenance, repairs,
+                modifications and safety recalls.
+            </p>
+        </section>
+
+        <!-- What You Can Do -->
+        <section class="border border-gray-400 bg-white mb-6">
+
+            <div class="bg-gray-200 border-b border-gray-400 p-3">
+                <h3 class="text-2xl font-bold">
+                    What you can do
+                </h3>
+            </div>
+
+            <div class="p-6">
+                <ul class="list-disc pl-8 space-y-3 text-xl">
+                    <li>Save vehicles to your garage</li>
+                    <li>
+                        Track current mileage and mileage at the last oil change
+                    </li>
+                    <li>
+                        Keep service records for maintenance, repairs and modifications
+                    </li>
+                    <li>
+                        Look up safety recalls by VIN or by make, model and year
+                    </li>
+                </ul>
+            </div>
+
+        </section>
+
+        <!-- Scheduled Maintenance -->
+        <section class="border border-gray-400 bg-white mb-6">
+
+            <div class="bg-gray-200 border-b border-gray-400 p-3">
+                <h3 class="text-2xl font-bold">
+                    Scheduled Maintenance Check
+                </h3>
+            </div>
+
+            <div class="p-6">
+                <p class="text-xl mb-6">
+                    This feature simulates how embedded systems in vehicles run
+                    tasks on a fixed schedule:
+                </p>
+
+                <ol class="list-decimal pl-8 space-y-3 text-xl">
+                    <li>
+                        A timer increases the vehicle's mileage at a set interval.
+                    </li>
+
+                    <li>
+                        Each time, the mileage is checked against service intervals,
+                        such as an oil change every 5,000 miles.
+                    </li>
+
+                    <li>
+                        A warning is shown when maintenance is due.
+                    </li>
+
+                    <li>
+                        The new mileage is saved to the database.
+                    </li>
+                </ol>
+            </div>
+
+        </section>
+
+        <!-- Get Started -->
+        <section class="border border-gray-400 bg-white">
+
+            <div class="bg-gray-200 border-b border-gray-400 p-3">
+                <h3 class="text-2xl font-bold">
+                    Get Started
+                </h3>
+            </div>
+
+            <div class="p-4 flex flex-wrap gap-3">
+
+                <button
+                    class="px-6 py-2 border border-gray-500 bg-gray-100 hover:bg-gray-200 rounded">
+                    Go to My Garage
+                </button>
+
+                <button
+                    class="px-6 py-2 border border-gray-500 bg-gray-100 hover:bg-gray-200 rounded">
+                    Look Up a Vehicle
+                </button>
+
+                <button
+                    class="px-6 py-2 border border-gray-500 bg-gray-100 hover:bg-gray-200 rounded">
+                    Add a Vehicle
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center py-10 text-gray-600 text-lg">
+        AutoService Tracker • CIS 355 • Gannon University • Fall 2026
+    </footer>
+
+</body>
+</html>

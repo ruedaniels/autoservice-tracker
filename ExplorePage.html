@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Vehicles - AutoService Tracker</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen">
+
+    <!-- Header -->
+    <header>
+        <div class="bg-gray-700 text-white px-6 py-3">
+            <h1 class="text-3xl font-bold">
+                AutoService Tracker
+            </h1>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="bg-gray-300 border-b border-gray-400">
+            <ul class="flex text-xl">
+                <li>
+                    <a href="HomePage.html"
+                        class="block px-6 py-3 hover:bg-gray-200">
+                        Home
+                    </a>
+                </li>
+
+                <li>
+                    <a href="ExplorePage.html"
+                        class="block px-6 py-3 bg-white border-r border-gray-400 font-bold">
+                        Explore
+                    </a>
+                </li>
+
+                <li>
+                    <a href="MyGaragePage.html"
+                        class="block px-6 py-3 hover:bg-gray-200">
+                        My Garage
+                    </a>
+                </li>
+
+                <li>
+                    <a href="AddVehiclePage.html"
+                        class="block px-6 py-3 hover:bg-gray-200">
+                        Add Vehicle
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main -->
+    <main class="p-6">
+
+        <!-- Page Header -->
+        <section class="mb-6">
+            <h2 class="text-5xl font-bold mb-6">
+                Explore Vehicles
+            </h2>
+
+            <p class="text-2xl">
+                Search NHTSA vehicle data by VIN, or by make, model and year.
+            </p>
+        </section>
+
+        <!-- Search By VIN -->
+        <section class="border border-gray-400 bg-white mb-6">
+
+            <div class="bg-gray-200 border-b border-gray-400 p-3">
+                <h3 class="text-2xl font-bold">
+                    Search by VIN
+                </h3>
+            </div>
+
+            <div class="p-6">
+
+                <div class="flex items-center gap-8 mb-6">
+                    <label class="text-2xl min-w-[260px]">
+                        VIN (17 characters):
+                    </label>
+
+                    <input
+                        type="text"
+                        maxlength="17"
+                        placeholder="Enter VIN"
+                        class="border border-gray-400 w-[400px] px-3 py-2 bg-white">
+                </div>
+
+                <button
+                    class="px-6 py-2 border border-gray-500 rounded bg-gray-100 hover:bg-gray-200 text-xl">
+                    Decode VIN
+                </button>
+
+            </div>
+        </section>
+
+        <!-- Search By Make Model Year -->
+        <section class="border border-gray-400 bg-white mb-6">
+
+            <div class="bg-gray-200 border-b border-gray-400 p-3">
+                <h3 class="text-2xl font-bold">
+                    Search by Make, Model and Year
+                </h3>
+            </div>
+
+            <div class="p-6">
+
+                <div class="grid grid-cols-[250px_400px] gap-y-4 items-center">
+
+                    <label class="text-2xl">Make:</label>
+
+                    <input
+                        type="text"
+                        class="border border-gray-400 px-3 py-2">
+
+                    <label class="text-2xl">Model:</label>
+
+                    <input
+                        type="text"
+                        class="border border-gray-400 px-3 py-2">
+
+                    <label class="text-2xl">Year:</label>
+
+                    <input
+                        type="number"
+                        class="border border-gray-400 px-3 py-2 w-32">
+
+                </div>
+
+                <button
+                    class="mt-6 px-6 py-2 border border-gray-500 rounded bg-gray-100 hover:bg-gray-200 text-xl">
+                    Find Recalls
+                </button>
+
+            </div>
+        </section>
+
+        <!-- Status Message -->
+        <section class="border border-gray-400 bg-white p-4 mb-6">
+            <p class="text-xl">
+                Vehicle found.
+            </p>
+        </section>
+
+        <!-- Vehicle Details -->
+        <section class="border border-gray-400 bg-white mb-6">
+
+            <div class="bg-gray-200 border-b border-gray-400 p-3">
+                <h3 class="text-2xl font-bold">
+                    Vehicle Details
+                </h3>
+            </div>
+
+            <div class="p-6">
+
+                <table class="border border-gray-300 mb-4">
+
+                    <tbody>
+
+                        <tr>
+                            <th class="border border-gray-300 bg-gray-100 text-left px-4 py-3 w-64 font-bold">
+                                Make
+                            </th>
+
+                            <td class="border border-gray-300 px-4 py-3">
+                                [Make]
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <th class="border border-gray-300 bg-gray-100 text-left px-4 py-3 font-bold">
+                                Model
+                            </th>
+
+                            <td class="border border-gray-300 px-4 py-3">
+                                [Model]
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <th class="border border-gray-300 bg-gray-100 text-left px-4 py-3 font-bold">
+                                Year
+                            </th>
+
+                            <td class="border border-gray-300 px-4 py-3">
+                                [Year]
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <th class="border border-gray-300 bg-gray-100 text-left px-4 py-3 font-bold">
+                                Engine
+                            </th>
+
+                            <td class="border border-gray-300 px-4 py-3">
+                                [Engine]
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+                <button
+                    class="px-6 py-2 border border-gray-500 rounded bg-gray-100 hover:bg-gray-200 text-xl">
+                    Save to My Garage
+                </button>
+
+            </div>
+        </section>
+
+        <!-- Safety Recalls -->
+        <section class="border border-gray-400 bg-white">
+
+            <div class="bg-gray-200 border-b border-gray-400 p-3">
+                <h3 class="text-2xl font-bold">
+                    Safety Recalls
+                </h3>
+            </div>
+
+            <div class="p-6 overflow-x-auto">
+
+                <table class="w-full border border-gray-300">
+
+                    <thead>
+
+                        <tr class="bg-gray-100">
+
+                            <th class="border border-gray-300 p-3 text-left text-xl">
+                                Campaign
+                            </th>
+
+                            <th class="border border-gray-300 p-3 text-left text-xl">
+                                Component
+                            </th>
+
+                            <th class="border border-gray-300 p-3 text-left text-xl">
+                                Summary
+                            </th>
+
+                            <th class="border border-gray-300 p-3 text-left text-xl">
+                                Remedy
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+
+                            <td class="border border-gray-300 p-3">
+                                [Number]
+                            </td>
+
+                            <td class="border border-gray-300 p-3">
+                                [Component]
+                            </td>
+
+                            <td class="border border-gray-300 p-3">
+                                [Summary from Recalls API]
+                            </td>
+
+                            <td class="border border-gray-300 p-3">
+                                [Remedy]
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+                <p class="mt-4 text-lg text-gray-600">
+                    If none are found, this shows: "No recalls found for this vehicle."
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center py-10 text-gray-600 text-xl">
+        AutoService Tracker • CIS 355 • Gannon University • Fall 2026
+    </footer>
+
+</body>
+</html>
