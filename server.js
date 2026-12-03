@@ -107,6 +107,102 @@ app.delete("/api/vehicles/:id", async (req, res) => {
     res.json(result.rows[0]);
 });
 
+
+app.get("/api/vehicles/:id/service-records", async (req, res) => {
+    const vehicleId = Number(req.params.id);
+    const result = await pool.query(
+        "SELECT * FROM service_records WHERE vehicle_id = $1 ORDER BY service_date",
+        [vehicleId]
+    );
+    res.json(result.rows);
+});
+
+app.post("/api/vehicles/:id/service-records", async (req, res) => {
+    const vehicleId = Number(req.params.id);
+    const type = req.body.type;
+    const description = req.body.description;
+    const serviceDate = req.body.service_date;
+    const mileage = req.body.mileage;
+    const cost = req.body.cost;
+
+    if (type !== "maintenance" && type !== "repair" && type !== "modification") {
+        return res.status(400).json({ message: "Type must be maintenance, repair or modification" });
+    }
+
+    if (!description || !serviceDate) {
+        return res.status(400).json({ message: "Description and date are required" });
+    }
+
+    if (mileage === undefined || cost === undefined) {
+        return res.status(400).json({ message: "Mileage and cost are required" });
+    }
+
+    if (mileage < 0 || cost < 0) {
+        return res.status(400).json({ message: "Mileage and cost cannot be negative" });
+    }
+
+    const vehicle = await pool.query("SELECT * FROM vehicles WHERE id = $1", [vehicleId]);
+
+    if (vehicle.rows.length === 0) {
+        return res.status(404).json({ message: "Vehicle Not Found" });
+    }
+
+    const result = await pool.query(
+        "INSERT INTO service_records (vehicle_id, type, description, service_date, mileage, cost) VALUES ($1, $2, $3, $4, $5, $6) RETURNING *",
+        [vehicleId, type, description, serviceDate, mileage, cost]
+    );
+
+    res.status(201).json(result.rows[0]);
+});
+
+
+app.put("/api/service-records/:id", async (req, res) => {
+    const id = Number(req.params.id);
+    const type = req.body.type;
+    const description = req.body.description;
+    const serviceDate = req.body.service_date;
+    const mileage = req.body.mileage;
+    const cost = req.body.cost;
+
+    if (type !== "maintenance" && type !== "repair" && type !== "modification") {
+        return res.status(400).json({ message: "Type must be maintenance, repair or modification" });
+    }
+
+    if (!description || !serviceDate) {
+        return res.status(400).json({ message: "Description and date are required" });
+    }
+
+    if (mileage === undefined || cost === undefined) {
+        return res.status(400).json({ message: "Mileage and cost are required" });
+    }
+
+    if (mileage < 0 || cost < 0) {
+        return res.status(400).json({ message: "Mileage and cost cannot be negative" });
+    }
+
+    const result = await pool.query(
+        "UPDATE service_records SET type = $1, description = $2, service_date = $3, mileage = $4, cost = $5 WHERE id = $6 RETURNING *",
+        [type, description, serviceDate, mileage, cost, id]
+    );
+
+    if (result.rows.length === 0) {
+        return res.status(404).json({ message: "Service Record Not Found" });
+    }
+
+    res.json(result.rows[0]);
+});
+
+app.delete("/api/service-records/:id", async (req, res) => {
+    const id = Number(req.params.id);
+    const result = await pool.query("DELETE FROM service_records WHERE id = $1 RETURNING *", [id]);
+
+    if (result.rows.length === 0) {
+        return res.status(404).json({ message: "Service Record Not Found" });
+    }
+
+    res.json(result.rows[0]);
+});
+
 // If something goes wrong with the database, send a simple message
 app.use((err, req, res, next) => {
     console.log(err.message);

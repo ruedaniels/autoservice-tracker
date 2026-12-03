@@ -1,3 +1,33 @@
+### Edit service record 4
+PUT http://localhost:4000/api/service-records/4
+Content-Type: application/json
+
+{
+    "type": "repair",
+    "description": "New brake pads and rotors",
+    "service_date": "2026-11-20",
+    "mileage": 64500,
+    "cost": 410.00
+}
+
+### Delete service record 4
+DELETE http://localhost:4000/api/service-records/4
+
+### Show service records for car 1
+GET http://localhost:4000/api/vehicles/1/service-records
+
+### Add a service record to car 1
+POST http://localhost:4000/api/vehicles/1/service-records
+Content-Type: application/json
+
+{
+    "type": "repair",
+    "description": "New brake pads",
+    "service_date": "2026-11-20",
+    "mileage": 64500,
+    "cost": 220.50
+}
+
 ### Add a vehicle
 POST http://localhost:4000/api/vehicles
 Content-Type: application/json
