@@ -7,6 +7,8 @@ const PORT = 4000;
 
 app.use(express.json());
 
+app.use(express.static("public"));
+
 app.get("/api/vehicles", async (req, res) => {
     const result = await pool.query("SELECT * FROM vehicles ORDER BY id");
     res.json(result.rows);
