@@ -1,0 +1,30 @@
+{
+  "name": "autoservice-tracker",
+  "version": "1.0.0",
+  "description": "AutoService Tracker is a full-stack web app that helps drivers keep their vehicle information in one place. It's built for everyday drivers, first-time car owners and car enthusiasts who want to stop relying on paper receipts and memory.",
+  "main": "index.js",
+  "scripts": {
+      "test": "echo \"Error: no test specified\" && exit 1",
+      "start": "node server.js",
+      "dev": "nodemon server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ruedaniels/autoservice-tracker.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/ruedaniels/autoservice-tracker/issues"
+  },
+  "homepage": "https://github.com/ruedaniels/autoservice-tracker#readme",
+  "dependencies": {
+    "express": "^5.3.0",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
