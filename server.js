@@ -2,119 +2,115 @@
 
 const express = require("express");
 const app = express();
+const pool = require("./db");
 const PORT = 4000;
 
 app.use(express.json());
 
-let vehicles = [
-    { id: 1, nickname: "Strawberry Turbo", make: "Honda", model: "Civic", year: 2018, vin: "", currentMileage: 64800, lastOilChangeMileage: 60500 },
-    { id: 2, nickname: "Gumdrop GT", make: "Hyundai", model: "Elantra GT", year: 2015, vin: "", currentMileage: 96400, lastOilChangeMileage: 91200 },
-    { id: 3, nickname: "Candy Kart", make: "Subaru", model: "Crosstrek", year: 2020, vin: "", currentMileage: 41300, lastOilChangeMileage: 37800 },
-];
-
-let nextID = 4;
-
-app.get("/api/vehicles", (req, res) => {
-    res.json(vehicles);
+app.get("/api/vehicles", async (req, res) => {
+    const result = await pool.query("SELECT * FROM vehicles ORDER BY id");
+    res.json(result.rows);
 });
 
-app.get("/api/vehicles/:id", (req, res) => {
+app.get("/api/vehicles/:id", async (req, res) => {
     const id = Number(req.params.id);
-    const vehicle = vehicles.find((item) => item.id === id);
+    const result = await pool.query("SELECT * FROM vehicles WHERE id = $1", [id]);
 
-    if (!vehicle) {
+    if (result.rows.length === 0) {
         return res.status(404).json({ message: "Vehicle Not Found" });
     }
 
-    res.json(vehicle);
+    res.json(result.rows[0]);
 });
 
-app.post("/api/vehicles", (req, res) => {
+app.post("/api/vehicles", async (req, res) => {
     const nickname = req.body.nickname;
     const make = req.body.make;
     const model = req.body.model;
     const year = req.body.year;
     const vin = req.body.vin;
-    const currentMileage = req.body.currentMileage;
-    const lastOilChangeMileage = req.body.lastOilChangeMileage;
+    const engine = req.body.engine;
+    const currentMileage = req.body.current_mileage;
+    const lastOilChangeMileage = req.body.last_oil_change_mileage;
 
-    if (!nickname || !make || !model) {
-        return res.status(400).json({ message: "Nickname, make and model are required" });
+    if (!make || !model) {
+        return res.status(400).json({ message: "Make and model are required" });
     }
 
-    if (year < 1000 || year > 9999) {
+    if (!year || year < 1000 || year > 9999) {
         return res.status(400).json({ message: "Year must be four digits" });
+    }
+
+    if (currentMileage === undefined || lastOilChangeMileage === undefined) {
+        return res.status(400).json({ message: "Mileage is required" });
     }
 
     if (currentMileage < 0 || lastOilChangeMileage < 0) {
         return res.status(400).json({ message: "Mileage cannot be negative" });
     }
 
-    const vehicle = {
-        id: nextID++,
-        nickname: nickname,
-        make: make,
-        model: model,
-        year: year,
-        vin: vin || "",
-        currentMileage: currentMileage,
-        lastOilChangeMileage: lastOilChangeMileage
-    };
+    const result = await pool.query(
+        "INSERT INTO vehicles (nickname, make, model, year, vin, engine, current_mileage, last_oil_change_mileage) VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING *",
+        [nickname, make, model, year, vin, engine, currentMileage, lastOilChangeMileage]
+    );
 
-    vehicles.push(vehicle);
-
-    res.status(201).json(vehicle);
+    res.status(201).json(result.rows[0]);
 });
 
-app.delete("/api/vehicles/:id", (req, res) => {
+app.put("/api/vehicles/:id", async (req, res) => {
     const id = Number(req.params.id);
-    const index = vehicles.findIndex((item) => item.id === id);
-
-    if (index === -1) {
-        return res.status(404).json({ message: "Vehicle Not Found" });
-    }
-
-    const deleted = vehicles.splice(index, 1);
-    res.json(deleted[0]);
-});
-
-app.put("/api/vehicles/:id", (req, res) => {
-    const id = Number(req.params.id);
-    const vehicle = vehicles.find((item) => item.id === id);
-
-    if (!vehicle) {
-        return res.status(404).json({ message: "Vehicle Not Found" });
-    }
-
     const nickname = req.body.nickname;
     const make = req.body.make;
     const model = req.body.model;
     const year = req.body.year;
     const vin = req.body.vin;
-    const currentMileage = req.body.currentMileage;
-    const lastOilChangeMileage = req.body.lastOilChangeMileage;
+    const engine = req.body.engine;
+    const currentMileage = req.body.current_mileage;
+    const lastOilChangeMileage = req.body.last_oil_change_mileage;
 
-    if (!nickname || !make || !model) {
-        return res.status(400).json({ message: "Nickname, make and model are required" });
+    if (!make || !model) {
+        return res.status(400).json({ message: "Make and model are required" });
     }
 
-    if (year < 1000 || year > 9999) {
+    if (!year || year < 1000 || year > 9999) {
         return res.status(400).json({ message: "Year must be four digits" });
+    }
+
+    if (currentMileage === undefined || lastOilChangeMileage === undefined) {
+        return res.status(400).json({ message: "Mileage is required" });
     }
 
     if (currentMileage < 0 || lastOilChangeMileage < 0) {
         return res.status(400).json({ message: "Mileage cannot be negative" });
     }
 
-    vehicle.nickname = nickname;
-    vehicle.make = make;
-    vehicle.model = model;
-    vehicle.year = year;
-    vehicle.vin = vin || "";
-    vehicle.currentMileage = currentMileage;
-    vehicle.lastOilChangeMileage = lastOilChangeMileage;
+    const result = await pool.query(
+        "UPDATE vehicles SET nickname = $1, make = $2, model = $3, year = $4, vin = $5, engine = $6, current_mileage = $7, last_oil_change_mileage = $8 WHERE id = $9 RETURNING *",
+        [nickname, make, model, year, vin, engine, currentMileage, lastOilChangeMileage, id]
+    );
 
-    res.json(vehicle);
+    if (result.rows.length === 0) {
+        return res.status(404).json({ message: "Vehicle Not Found" });
+    }
+
+    res.json(result.rows[0]);
+});
+
+app.delete("/api/vehicles/:id", async (req, res) => {
+    const id = Number(req.params.id);
+    const result = await pool.query("DELETE FROM vehicles WHERE id = $1 RETURNING *", [id]);
+
+    if (result.rows.length === 0) {
+        return res.status(404).json({ message: "Vehicle Not Found" });
+    }
+
+    res.json(result.rows[0]);
+});
+
+// If something goes wrong with the database, send a simple message
+app.use((err, req, res, next) => {
+    console.log(err.message);
+    res.status(500).json({ message: "Something went wrong" });
 });
 
 app.listen(PORT, () => {

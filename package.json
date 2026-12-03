@@ -19,7 +19,8 @@
   },
   "homepage": "https://github.com/ruedaniels/autoservice-tracker#readme",
   "dependencies": {
-    "express": "^5.3.0"
+    "express": "^5.3.0",
+    "pg": "^8.23.1"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.5",
