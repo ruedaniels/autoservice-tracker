@@ -211,6 +211,10 @@ app.use((err, req, res, next) => {
     res.status(500).json({ message: "Something went wrong" });
 });
 
+app.get("/", (req, res) => {
+    res.sendFile(__dirname + "/public/HomePage.html");
+});
+
 app.listen(PORT, () => {
   console.log(`Server is running on http://localhost:${PORT}`);
 });
