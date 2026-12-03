@@ -94,59 +94,71 @@
 
                 </div>
 
-                <!-- Example Vehicle -->
-                <div
-                    class="grid grid-cols-[1.2fr_2fr_1fr_1fr_1fr_1.5fr]
-                    border-x border-b border-gray-300 items-center">
-
-                    <div class="p-3">
-                        Example Vehicle
-                    </div>
-
-                    <div class="p-3">
-                        2024 Toyota Camry
-                    </div>
-
-                    <div class="p-3">
-                        48,210
-                    </div>
-
-                    <div class="p-3">
-                        43,500
-                    </div>
-
-                    <div class="p-3">
-                        <span class="px-2 py-1 bg-yellow-100 rounded">
-                            Due Soon
-                        </span>
-                    </div>
-
-                    <div class="p-3">
-                        <div class="flex gap-2">
-
-                            <button
-                                class="px-3 py-1 border border-gray-400 rounded hover:bg-gray-100">
-                                View
-                            </button>
-
-                            <button
-                                class="px-3 py-1 border border-gray-400 rounded hover:bg-gray-100">
-                                Edit
-                            </button>
-
-                            <button
-                                class="px-3 py-1 border border-gray-400 rounded hover:bg-red-100">
-                                Delete
-                            </button>
-
-                        </div>
-                    </div>
-
-                </div>
+                <!-- Vehicles from the database go here -->
+                <div id="vehicle-list"></div>
 
             </div>
 
         </section>
     </main>
+    <script>
+        const vehicleList = document.querySelector("#vehicle-list");
+
+        // Get the vehicles from the server
+        async function loadVehicles() {
+            try {
+                const response = await fetch("/api/vehicles");
+
+                if (!response.ok) {
+                    throw new Error("Could not load vehicles");
+                }
+
+                const vehicles = await response.json();
+                displayVehicles(vehicles);
+            } catch (error) {
+                vehicleList.textContent = "Could not load your garage. Please try again.";
+            }
+        }
+
+        // Add one cell to a row
+        function addCell(row, text) {
+            const cell = document.createElement("div");
+            cell.className = "p-3";
+            cell.textContent = text;
+            row.appendChild(cell);
+        }
+
+        // Show one row for each vehicle
+        function displayVehicles(vehicles) {
+            vehicleList.textContent = "";
+
+            if (vehicles.length === 0) {
+                vehicleList.textContent = "No vehicles saved yet.";
+                return;
+            }
+
+            vehicles.forEach((vehicle) => {
+                const row = document.createElement("div");
+                row.className = "grid grid-cols-[1.2fr_2fr_1fr_1fr_1fr_1.5fr] border-x border-b border-gray-300 items-center";
+
+                const milesSinceOilChange = vehicle.current_mileage - vehicle.last_oil_change_mileage;
+                let status = "OK";
+                if (milesSinceOilChange >= 5000) {
+                    status = "Oil change due";
+                }
+
+                addCell(row, vehicle.nickname || "No nickname");
+                addCell(row, vehicle.year + " " + vehicle.make + " " + vehicle.model);
+                addCell(row, vehicle.current_mileage.toLocaleString());
+                addCell(row, vehicle.last_oil_change_mileage.toLocaleString());
+                addCell(row, status);
+                addCell(row, "");
+
+                vehicleList.appendChild(row);
+            });
+        }
+
+        loadVehicles();
+    </script>
 </body>
 </html>
