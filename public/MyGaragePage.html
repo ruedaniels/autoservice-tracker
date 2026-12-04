@@ -205,7 +205,59 @@
 
     </div>
 
-                <!-- Vehicles from the database go here -->
+                    <!-- Edit Vehicle Popup -->
+    <div class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50" id="editVehicleContainer">
+
+        <div class="bg-white rounded shadow-md w-[700px] max-w-[90vw] max-h-[90vh] overflow-y-auto">
+
+            <header class="flex justify-between items-center p-6 border-b">
+                <h1 class="text-5xl font-bold">
+                    Edit Vehicle
+                </h1>
+
+                <button id="edit-close"
+                    class="bg-blue-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded">
+                    X
+                </button>
+            </header>
+
+            <form id="edit-form" class="p-6 flex flex-col gap-3">
+
+                <label class="font-bold">Nickname</label>
+                <input id="edit-nickname" class="border border-gray-400 rounded p-2">
+
+                <label class="font-bold">Make</label>
+                <input id="edit-make" class="border border-gray-400 rounded p-2" required>
+
+                <label class="font-bold">Model</label>
+                <input id="edit-model" class="border border-gray-400 rounded p-2" required>
+
+                <label class="font-bold">Year</label>
+                <input id="edit-year" type="number" class="border border-gray-400 rounded p-2" required>
+
+                <label class="font-bold">VIN</label>
+                <input id="edit-vin" class="border border-gray-400 rounded p-2">
+
+                <label class="font-bold">Current Mileage</label>
+                <input id="edit-current-mileage" type="number" class="border border-gray-400 rounded p-2" required>
+
+                <label class="font-bold">Last Oil Change Mileage</label>
+                <input id="edit-oil-change-mileage" type="number" class="border border-gray-400 rounded p-2" required>
+
+                <p id="edit-message"></p>
+
+                <button type="submit"
+                    class="px-6 py-2 border border-gray-500 rounded bg-gray-100 hover:bg-gray-200 text-xl">
+                    Save Changes
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- Vehicles from the database go here -->
                 <div id="vehicle-list"></div>
 
             </div>
