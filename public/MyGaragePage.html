@@ -128,6 +128,39 @@
             row.appendChild(cell);
         }
 
+        // Add a Delete button to the Actions column
+        function addDeleteButton(row, vehicle) {
+            const cell = document.createElement("div");
+            cell.className = "p-3";
+
+            const deleteButton = document.createElement("button");
+            deleteButton.className = "px-3 py-1 border border-gray-400 rounded hover:bg-red-100";
+            deleteButton.textContent = "Delete";
+            deleteButton.addEventListener("click", () => {
+                deleteVehicle(vehicle.id);
+            });
+
+            cell.appendChild(deleteButton);
+            row.appendChild(cell);
+        }
+
+        // Delete one vehicle, then show the list again
+        async function deleteVehicle(id) {
+            try {
+                const response = await fetch(`/api/vehicles/${id}`, {
+                    method: "DELETE",
+                });
+
+                if (!response.ok) {
+                    throw new Error("Could not delete vehicle");
+                }
+
+                loadVehicles();
+            } catch (error) {
+                vehicleList.textContent = "Could not delete the vehicle. Please try again.";
+            }
+        } 
+        
         // Show one row for each vehicle
         function displayVehicles(vehicles) {
             vehicleList.textContent = "";
@@ -152,7 +185,7 @@
                 addCell(row, vehicle.current_mileage.toLocaleString());
                 addCell(row, vehicle.last_oil_change_mileage.toLocaleString());
                 addCell(row, status);
-                addCell(row, "");
+                addDeleteButton(row, vehicle);
 
                 vehicleList.appendChild(row);
             });
