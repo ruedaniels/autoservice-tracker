@@ -89,7 +89,7 @@ function displayVehicles(vehicles) {
         });
 
         deleteButton.addEventListener("click", () => {
-            deleteVehicle(vehicle);
+            deleteVehicle(vehicle.id);
         });     
     });
     
