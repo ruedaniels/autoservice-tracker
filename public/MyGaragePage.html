@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Garage - AutoService Tracker</title>
-
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="MyGaragePage.js" defer></script>
 </head>
 
 <body class="bg-gray-100 min-h-screen">
@@ -93,21 +93,117 @@
                 </h3>
             </div>
 
-            <div class="p-4">
 
-                <!-- Column Headers -->
+            <div class="border border-gray-300 rounded-lg overflow-hidden">
+
+                <!-- Header -->
                 <div
                     class="grid grid-cols-[1.2fr_2fr_1fr_1fr_1fr_1.5fr]
-                    bg-gray-100 border border-gray-300 font-bold">
-
-                    <div class="p-3 border-r">Nickname</div>
-                    <div class="p-3 border-r">Vehicle</div>
-                    <div class="p-3 border-r">Mileage</div>
-                    <div class="p-3 border-r">Oil Change</div>
-                    <div class="p-3 border-r">Status</div>
+                    bg-gray-100 font-bold border-b border-gray-300"
+                >
+                    <div class="p-3">Nickname</div>
+                    <div class="p-3">Vehicle</div>
+                    <div class="p-3">Mileage</div>
+                    <div class="p-3">Oil Change</div>
+                    <div class="p-3">Status</div>
                     <div class="p-3">Actions</div>
-
                 </div>
+
+                <!-- Dynamic rows -->
+                <div id="vehicles-container" class="flex flex-col"></div>    
+            </div>
+
+        </section>
+    </main>
+
+
+    <div class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50" id="vehicleDetailsContainer">
+
+        <div class="bg-white rounded shadow-md w-[700px] max-w-[90vw]">
+
+            <header class="flex justify-between items-center p-6 border-b">
+
+                <div class="font-bold">
+                    <h1 class="text-5xl">
+                        Vehicle Information
+                    </h1>
+                </div>
+
+                <button id="Xout"
+                    class="bg-blue-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded">
+                    X
+                </button>
+
+            </header>
+
+            <div id="vehicleDetails" class="p-6">
+
+                <h2 class="text-xl font-bold mb-2">
+                    Vehicle NickName
+                </h2>
+                <h2 id="vehicleNickName" class="text-xl mb-4">
+                    -
+                </h2>
+
+                <h2 class="text-xl font-bold mb-2">
+                    Vehicle Vin
+                </h2>
+                <h2 id="vehicleVin" class="text-xl mb-4">
+                    -
+                </h2>
+
+                <h2 class="text-xl font-bold mb-2">
+                    Vehicle Make
+                </h2>
+                <h2 id="vehicleMake" class="text-xl mb-4">
+                    -
+                </h2>
+
+                <h2 class="text-xl font-bold mb-2">
+                    Vehicle Model
+                </h2>
+
+                <h2 id="vehicleModel" class="text-xl mb-4">
+                    -
+                </h2>
+
+                <h2 class="text-xl font-bold mb-2">
+                    Vehicle Year
+                </h2>
+
+                <h2 id="vehicleYear" class="text-xl mb-4">
+                    -
+                </h2>
+
+                <h2 class="text-xl font-bold mb-2">
+                    Vehicle Mileage
+                </h2>
+
+                <h2 id="vehicleMileage" class="text-xl mb-4">
+                    -
+                </h2>
+
+                <h2 class="text-xl font-bold mb-2">
+                    Last Oil Change Mileage
+                </h2>
+
+                <h2 id="last_oil_change_mileage" class="text-xl mb-4">
+                    -
+                </h2>
+
+                <h2 class="text-xl font-bold mb-2">
+                    Engine Type
+                </h2>
+
+                <h2 id="engineType" class="text-xl">
+                    -
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
 
                 <!-- Vehicles from the database go here -->
                 <div id="vehicle-list"></div>
@@ -264,3 +360,4 @@
     </script>
 </body>
 </html>
+
