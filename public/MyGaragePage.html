@@ -68,6 +68,21 @@
 
         </div>
 
+                <!-- Maintenance Check -->
+        <div class="flex items-center gap-4 mb-6">
+            <button id="start-button"
+                class="px-4 py-2 border border-gray-500 rounded bg-gray-100 hover:bg-gray-200">
+                Start Driving
+            </button>
+
+            <button id="stop-button"
+                class="px-4 py-2 border border-gray-500 rounded bg-gray-100 hover:bg-gray-200">
+                Stop
+            </button>
+
+            <p id="tick-text">Ticks: 0</p>
+        </div>
+
         <!-- Saved Vehicles Card -->
         <section class="border border-gray-400 bg-white">
 
@@ -102,7 +117,16 @@
         </section>
     </main>
     <script>
+        
         const vehicleList = document.querySelector("#vehicle-list");
+
+        const startButton = document.querySelector("#start-button");
+        const stopButton = document.querySelector("#stop-button");
+        const tickText = document.querySelector("#tick-text");
+
+        let currentVehicles = [];
+        let timer = null;
+        let tickCount = 0;
 
         // Get the vehicles from the server
         async function loadVehicles() {
@@ -114,6 +138,7 @@
                 }
 
                 const vehicles = await response.json();
+                currentVehicles = vehicles;
                 displayVehicles(vehicles);
             } catch (error) {
                 vehicleList.textContent = "Could not load your garage. Please try again.";
@@ -192,6 +217,50 @@
         }
 
         loadVehicles();
+
+                // Save one vehicle's new mileage to the database
+                async function updateMileage(vehicle) {
+            try {
+                const response = await fetch(`/api/vehicles/${vehicle.id}`, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(vehicle),
+                });
+
+                if (!response.ok) {
+                    throw new Error("Could not save mileage");
+                }
+            } catch (error) {
+                tickText.textContent = "Could not save mileage. Please try again.";
+            }
+        }
+
+        // One tick: every vehicle drives 100 miles, then the list is checked again
+        function tick() {
+            tickCount++;
+            tickText.textContent = "Ticks: " + tickCount;
+
+            currentVehicles.forEach((vehicle) => {
+                vehicle.current_mileage = vehicle.current_mileage + 100;
+                updateMileage(vehicle);
+            });
+
+            displayVehicles(currentVehicles);
+        }
+
+        // Start the timer: one tick every second
+        startButton.addEventListener("click", () => {
+            if (timer === null) {
+                timer = setInterval(tick, 1000);
+            }
+        });
+
+        // Stop the timer
+        stopButton.addEventListener("click", () => {
+            clearInterval(timer);
+            timer = null;
+        });
+
     </script>
 </body>
 </html>
