@@ -22,7 +22,12 @@ function displayVehicles(vehicles) {
 
     vehicles.forEach(vehicle => {
         
-       
+        const milesSinceOilChange = vehicle.current_mileage - vehicle.last_oil_change_mileage;
+        let status = "OK";
+        if (milesSinceOilChange >= 5000) {
+            status = "Oil change due";
+        }
+
         container.innerHTML += `
             <div
                 class="grid grid-cols-[1.2fr_2fr_1fr_1fr_1fr_1.5fr]
@@ -39,13 +44,13 @@ function displayVehicles(vehicles) {
                 </div>
 
                 <div class="p-3">
-                    <p> WE WILL CALL THE SERVICE</p>
+                    ${vehicle.last_oil_change_mileage.toLocaleString()}
                 </div>
 
             <!-- THIS IS FOR THE STATUS -->
                 <div class="p-3">
                     <span class="px-2 py-1 bg-yellow-100 rounded">
-                        Due Soon
+                        ${status}
                     </span>
                 </div>
 
