@@ -133,3 +133,76 @@ function viewVehicle(vehicle) {
     lastOilChangeMileage.textContent = vehicle.last_oil_change_mileage;
     engineType.textContent = vehicle.engine;
 }
+
+// Edit popup
+const editVehicleContainer = document.querySelector("#editVehicleContainer");
+const editCloseButton = document.querySelector("#edit-close");
+const editForm = document.querySelector("#edit-form");
+const editMessage = document.querySelector("#edit-message");
+
+const editNickname = document.querySelector("#edit-nickname");
+const editMake = document.querySelector("#edit-make");
+const editModel = document.querySelector("#edit-model");
+const editYear = document.querySelector("#edit-year");
+const editVin = document.querySelector("#edit-vin");
+const editCurrentMileage = document.querySelector("#edit-current-mileage");
+const editOilChangeMileage = document.querySelector("#edit-oil-change-mileage");
+
+// The car being edited right now
+let editingVehicle = null;
+
+// Open the popup and fill the inputs with the car's info
+function editVehicle(vehicle) {
+    editingVehicle = vehicle;
+
+    editNickname.value = vehicle.nickname;
+    editMake.value = vehicle.make;
+    editModel.value = vehicle.model;
+    editYear.value = vehicle.year;
+    editVin.value = vehicle.vin;
+    editCurrentMileage.value = vehicle.current_mileage;
+    editOilChangeMileage.value = vehicle.last_oil_change_mileage;
+
+    editMessage.textContent = "";
+    editVehicleContainer.classList.remove("hidden");
+}
+
+editCloseButton.addEventListener("click", () => {
+    editVehicleContainer.classList.add("hidden");
+});
+
+// Save the changes to the database
+editForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const updatedVehicle = {
+        nickname: editNickname.value,
+        make: editMake.value,
+        model: editModel.value,
+        year: Number(editYear.value),
+        vin: editVin.value,
+        engine: editingVehicle.engine,
+        current_mileage: Number(editCurrentMileage.value),
+        last_oil_change_mileage: Number(editOilChangeMileage.value),
+    };
+
+    try {
+        const response = await fetch(`/api/vehicles/${editingVehicle.id}`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(updatedVehicle),
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            editMessage.textContent = data.message;
+            return;
+        }
+
+        editVehicleContainer.classList.add("hidden");
+        loadVehicles();
+    } catch (error) {
+        editMessage.textContent = "Could not save changes. Please try again.";
+    }
+});
