@@ -166,3 +166,44 @@ function displayRecallInfo(recalls) {
     });
     return;
 }
+
+// Save the decoded vehicle to My Garage
+const saveButton = document.querySelector("#save-button");
+const saveMessage = document.querySelector("#save-message");
+
+saveButton.addEventListener("click", async () => {
+    if (makeDisplay.textContent.trim() === "-") {
+        saveMessage.textContent = "Decode a VIN first.";
+        return;
+    }
+
+    const newVehicle = {
+        nickname: "",
+        make: makeDisplay.textContent.trim(),
+        model: modelDisplay.textContent.trim(),
+        year: Number(yearDisplay.textContent.trim()),
+        vin: vinInput.value.trim(),
+        engine: engineDisplay.textContent.trim(),
+        current_mileage: 0,
+        last_oil_change_mileage: 0,
+    };
+
+    try {
+        const response = await fetch("/api/vehicles", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(newVehicle),
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            saveMessage.textContent = data.message;
+            return;
+        }
+
+        saveMessage.textContent = "Saved to My Garage! Use Edit there to add the mileage.";
+    } catch (error) {
+        saveMessage.textContent = "Could not save the vehicle. Please try again.";
+    }
+});
