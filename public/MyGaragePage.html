@@ -41,7 +41,7 @@
 
                 <li>
                     <a href="AddVehiclePage.html" class="block px-6 py-3 hover:bg-gray-200">
-                        Add Vehicle
+                        Add Vehicle & Service Record
                     </a>
                 </li>
             </ul>
@@ -101,12 +101,12 @@
                     class="grid grid-cols-[1.2fr_2fr_1fr_1fr_1fr_1.5fr]
                     bg-gray-100 font-bold border-b border-gray-300"
                 >
-                    <div class="p-3">Nickname</div>
-                    <div class="p-3">Vehicle</div>
-                    <div class="p-3">Mileage</div>
-                    <div class="p-3">Oil Change</div>
-                    <div class="p-3">Status</div>
-                    <div class="p-3">Actions</div>
+                    <div class="p-3 text-center">Nickname</div>
+                    <div class="p-3 text-center">Vehicle</div>
+                    <div class="p-3 text-center">Mileage</div>
+                    <div class="p-3 text-center">Oil Change</div>
+                    <div class="p-3 text-center">Status</div>
+                    <div class="p-3 text-center">Actions</div>
                 </div>
 
                 <!-- Dynamic rows -->
@@ -119,7 +119,7 @@
 
     <div id="vehicleDetailsContainer" class="hidden fixed inset-0 bg-black/50 flex items-start justify-center z-50 overflow-y-auto pt-8">
 
-        <div class="bg-white rounded shadow-md w-[700px] max-w-[90vw]">
+        <div class="bg-white rounded shadow-md w-[900px] max-w-[90vw]">
 
             <header class="flex justify-between items-center p-6 border-b">
 
@@ -205,21 +205,29 @@
                 <div class="rounded-lg overflow-hidden border">
                     <!-- Header -->
                     <div
-                        class="grid grid-cols-[1.5fr_4fr_1.5fr_1fr_1fr] bg-gray-700 text-white font-semibold px-4 py-3"
+                        class="grid grid-cols-[1.5fr_3fr_1.5fr_1fr_1fr_1fr] bg-gray-700 text-white font-semibold px-4 py-3"
                     >
-                        <div class="px-2">Type</div>
-                        <div class="px-2">Description</div>
+                        <div class="px-2 text-left">Type</div>
+                        <div class="px-2 text-left">Description</div>
                         <div class="px-2 text-left">Service Date</div>
                         <div class="px-2 text-left">Mileage</div>
                         <div class="px-2 text-left">Cost</div>
+                        <div class="px-2 text-left">Actions</div>
                     </div>
                     <!-- Dynamic Content -->
                     <div id="serviceRecordContainer"></div>
+                </div>
+                <div>
+                    <p id="recordStatusMessage" class ="hidden"></p>
                 </div>
             </section>
         </div>
 
     </div>
+
+    <footer class="text-center py-10 text-gray-600 text-xl">
+        AutoService Tracker • CIS 355 • Gannon University • Fall 2026
+    </footer>
 
                     <!-- Edit Vehicle Popup -->
     <div class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50" id="editVehicleContainer">
@@ -259,6 +267,72 @@
 
                 <label class="font-bold">Last Oil Change Mileage</label>
                 <input id="edit-oil-change-mileage" type="number" class="border border-gray-400 rounded p-2" required>
+
+                <p id="edit-message"></p>
+
+                <button type="submit"
+                    class="px-6 py-2 border border-gray-500 rounded bg-gray-100 hover:bg-gray-200 text-xl">
+                    Save Changes
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+
+
+
+<!-- Edit Service Recored-->
+     <div class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50" id="editServiceContainer">
+
+        <div class="bg-white rounded shadow-md w-[700px] max-w-[90vw] max-h-[90vh] overflow-y-auto">
+
+            <header class="flex justify-between items-center p-6 border-b">
+                <h1 class="text-5xl font-bold">
+                    Edit Service Record
+                </h1>
+
+                <button id="editRecord-close"
+                    class="bg-blue-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded">
+                    X
+                </button>
+            </header>
+
+            <form id="edit-Serviceform" class="p-6 flex flex-col gap-3">
+
+                <label class="font-bold">Type</label>
+                <select class="border border-gray-400 px-3 py-2 w-56" id="editType">
+                        <option>Maintenance</option>
+                        <option>Repair</option>
+                        <option>Modification</option>
+                </select>
+
+                <label class="font-bold">Description</label>
+                <input
+                            id="editDescription"
+                            type="text"
+                            class="border border-gray-400 px-3 py-2">
+
+                <label class="font-bold">Service Date</label>
+                <input id="service-dateEdit" type="date" class="border border-gray-400 px-3 py-2 w-56">
+
+                <label class="font-bold">Mileage</label>
+                <input
+                    id="mileageEdit"
+                    type="number"
+                    class="border border-gray-400 px-3 py-2 w-48">
+                
+
+                <label class="font-bold">Cost</label>
+                <input
+                    id="editCost"
+                    type="number"
+                    step="0.01"
+                    class="border border-gray-400 px-3 py-2 w-48">
+                    
 
                 <p id="edit-message"></p>
 

@@ -166,7 +166,7 @@ app.put("/api/service-records/:id", async (req, res) => {
     const mileage = req.body.mileage;
     const cost = req.body.cost;
 
-    if (type !== "maintenance" && type !== "repair" && type !== "modification") {
+    if (type !== "Maintenance" && type !== "Repair" && type !== "Modification") {
         return res.status(400).json({ message: "Type must be maintenance, repair or modification" });
     }
 
