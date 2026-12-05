@@ -117,7 +117,7 @@
     </main>
 
 
-    <div class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50" id="vehicleDetailsContainer">
+    <div id="vehicleDetailsContainer" class="hidden fixed inset-0 bg-black/50 flex items-start justify-center z-50 overflow-y-auto pt-8">
 
         <div class="bg-white rounded shadow-md w-[700px] max-w-[90vw]">
 
@@ -130,7 +130,7 @@
                 </div>
 
                 <button id="Xout"
-                    class="bg-blue-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded">
+                    class="bg-gray-700 hover:bg-red-700 text-white font-bold py-2 px-4 rounded">
                     X
                 </button>
 
@@ -198,9 +198,25 @@
                 <h2 id="engineType" class="text-xl">
                     -
                 </h2>
-
             </div>
+            <section class="p-6 border-b">
+                <h1 class="text-4xl mb-6">Service Info</h1>
 
+                <div class="rounded-lg overflow-hidden border">
+                    <!-- Header -->
+                    <div
+                        class="grid grid-cols-[1.5fr_4fr_1.5fr_1fr_1fr] bg-gray-700 text-white font-semibold px-4 py-3"
+                    >
+                        <div class="px-2">Type</div>
+                        <div class="px-2">Description</div>
+                        <div class="px-2 text-left">Service Date</div>
+                        <div class="px-2 text-left">Mileage</div>
+                        <div class="px-2 text-left">Cost</div>
+                    </div>
+                    <!-- Dynamic Content -->
+                    <div id="serviceRecordContainer"></div>
+                </div>
+            </section>
         </div>
 
     </div>

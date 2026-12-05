@@ -127,7 +127,7 @@ app.post("/api/vehicles/:id/service-records", async (req, res) => {
     const mileage = req.body.mileage;
     const cost = req.body.cost;
 
-    if (type !== "maintenance" && type !== "repair" && type !== "modification") {
+    if (type !== "Maintenance" && type !== "Repair" && type !== "Modification") {
         return res.status(400).json({ message: "Type must be maintenance, repair or modification" });
     }
 
@@ -213,6 +213,15 @@ app.use((err, req, res, next) => {
 
 app.get("/", (req, res) => {
     res.sendFile(__dirname + "/public/HomePage.html");
+});
+
+app.get("/api/service-records/:id", async (req, res) => {
+    const id = Number(req.params.id);
+    const result = await pool.query(
+        "SELECT * FROM service_records WHERE vehicle_id = $1",
+        [id]
+    );
+    res.json(result.rows);
 });
 
 app.listen(PORT, () => {
