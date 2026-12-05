@@ -11,6 +11,17 @@ function fetchMyGarageVehicles() {
     .catch(error => console.error(error));
 }
 
+function fetchMyServiceRecords(vehicleId) {
+    fetch(`/api/service-records/${vehicleId}`)
+    .then(response => response.json())
+    .then(data => {
+        console.log(`Fetched service records for vehicle ID ${vehicleId}:`);
+        console.log(data);
+        displayServiceRecords(data);
+    })
+    .catch(error => console.error(error));
+}
+
 fetchMyGarageVehicles();
 
 
@@ -118,20 +129,52 @@ const vehicleMileage = document.querySelector("#vehicleMileage");
 const lastOilChangeMileage = document.querySelector("#last_oil_change_mileage");
 const engineType = document.querySelector("#engineType");
 
+const serviceRecord = document.querySelector("#serviceRecordContainer");
+
+
 function viewVehicle(vehicle) {
 
     console.log(`View vehicle with ID: ${vehicle.id}`);
     console.log(vehicle);
 
     vehicleDetailsContainer.classList.remove("hidden");
-    vehicleNickName.textContent = vehicle.nickname;
-    vehicleVin.textContent = vehicle.vin || "N/A";
-    vehicleMake.textContent = vehicle.make;
-    vehicleModel.textContent = vehicle.model;
-    vehicleYear.textContent = vehicle.year;
-    vehicleMileage.textContent = vehicle.current_mileage;
-    lastOilChangeMileage.textContent = vehicle.last_oil_change_mileage;
-    engineType.textContent = vehicle.engine;
+    vehicleNickName.textContent = vehicle.nickname || "-";
+    vehicleVin.textContent = vehicle.vin || "-";
+    vehicleMake.textContent = vehicle.make || "-";
+    vehicleModel.textContent = vehicle.model|| "-";
+    vehicleYear.textContent = vehicle.year|| "-";
+    vehicleMileage.textContent = vehicle.current_mileage || "-";
+    lastOilChangeMileage.textContent = vehicle.last_oil_change_mileage || "-";
+    engineType.textContent = vehicle.engine || "-";
+
+    fetchMyServiceRecords(vehicle.id)
+}
+
+function displayServiceRecords(records) {
+    serviceRecord.innerHTML = "";
+    console.log(records);
+
+    if (!records || records.length === 0) {
+            serviceRecord.innerHTML = `
+                <div class="p-4 text-center text-gray-500">
+                    No Service Records
+                </div>
+            `;
+        return;
+    }
+
+    records.forEach(record => {
+        const serviceDate = new Date(record.service_date).toLocaleDateString();
+        serviceRecord.innerHTML += `
+            <div class="grid grid-cols-[1.5fr_4fr_1.5fr_1fr_1fr] px-4 py-3 border-b items-center">
+                <div class="px-2">${record.type}</div>
+                <div class="px-2">${record.description}</div>
+                <div class="px-2 text-center">${serviceDate}</div>
+                <div class="px-2 text-center">${record.mileage.toLocaleString()}</div>
+                <div class="px-2 text-right">$${Number(record.cost).toFixed(2)}</div>
+            </div>
+        `;
+    });
 }
 
 // Edit popup
