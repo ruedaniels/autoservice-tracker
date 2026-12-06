@@ -18,6 +18,7 @@ const searchByMakeModelYearButton = document.querySelector("#search-by-make-mode
 const recallsMessage = document.querySelector("#recalls-message");
 const recallCountDisplay = document.querySelector("#recall-count");
 const recallIdDisplay = document.querySelector("#recall-id");
+const vinErrorMessage = document.querySelector("#vinErrorMessage")
 
 decodeVinButton.addEventListener("click", (event) => {
     event.preventDefault();
@@ -25,11 +26,13 @@ decodeVinButton.addEventListener("click", (event) => {
     const vin = vinInput.value.trim();
 
     if (vin.length !== 17) {
-        alert("Please enter a valid 17-character VIN.");
+        vinErrorMessage.classList.remove("hidden")
         return;
     }
 
     fetchVehicle(vin);
+    vinErrorMessage.classList.add("hidden")
+    
 });
 
 searchByMakeModelYearButton.addEventListener("click", (event) => {
@@ -46,25 +49,52 @@ searchByMakeModelYearButton.addEventListener("click", (event) => {
 
     fetchVehicleByMakeModelYear(make, model, year);
 });
-
+const recalStatusMessage = document.getElementById("recalStatusMessage");
+const recalMessageText = document.getElementById("recalMessageText"); 
+const container = document.querySelector("#recalls-container");
 function fetchVehicleByMakeModelYear(make, model, year) {
+    container.innerHTML = "";
+    recallCountDisplay.textContent = "0"
+    recallIdDisplay.textContent = ""
     fetch(
-    `https://api.nhtsa.gov/recalls/recallsByVehicle?make=${make}&model=${model}&modelYear=${year}`
-)
-    .then(response => response.json())
-    .then(data => {
-        // if (!data.results || data.results.length === 0) {
-        //     recallsMessage.classList.remove("default-hidden");
-        //     recallsMessage.textContent = "No recalls found for this vehicle.";
-        //     return;
-        // }
-       
-        const recall = data.results;
-        console.log(recall);
+        `https://api.nhtsa.gov/recalls/recallsByVehicle?make=${make}&model=${model}&modelYear=${year}`
+    )
+    .then(async response => {
 
-        displayRecallInfo(recall);
+        if (!response.ok) {
+            throw new Error("Invalid make, model, or year. Please check the vehicle information and try again.");
+        }
+
+        return response.json();
     })
-    .catch(error => console.error(error));
+    .then(data => {
+
+        recalStatusMessage.classList.remove("hidden");
+
+        // No recalls found
+        if (!data.results || data.results.length === 0) {
+            recalMessageText.classList.remove("text-red-500");
+            recalMessageText.classList.add("text-green-500");
+            recalMessageText.textContent ="No active recalls were found for this vehicle.";
+            return;
+        }
+
+        // Recalls found
+        recalMessageText.classList.add("hidden");
+        recalStatusMessage.classList.add("hidden");
+
+        const recalls = data.results;
+        console.log(recalls);
+        displayRecallInfo(recalls);
+        
+    })
+    .catch(error => {
+        recalStatusMessage.classList.remove("hidden");
+        recalMessageText.classList.remove("text-green-500");
+        recalMessageText.classList.add("text-red-500");
+        recalMessageText.classList.remove("hidden");
+        recalMessageText.textContent ="Invalid make, model, or year. Please check the vehicle information and try again.";
+    });
 }
 
 
@@ -84,87 +114,115 @@ function fetchVehicle(vin) {
             console.log(vehicle);
 
             displayVehicleInfo(vehicle);
+            populateSearchFromVin(vehicle);
         })
         .catch(error => {
             console.error("Error fetching VIN:", error);
         });
 }
 
-function displayVehicleInfo(vehicle) {
 
+
+function displayVehicleInfo(vehicle) {
     makeDisplay.textContent = vehicle.Make || "-";
     modelDisplay.textContent = vehicle.Model || "-";
     yearDisplay.textContent = vehicle.ModelYear || "-";
-    engineDisplay.textContent = vehicle.EngineModel || "-";
+    engineDisplay.textContent = vehicle.EngineConfiguration + " " + vehicle.EngineCylinders + " Cylinder" || "-";
+}
+
+
+
+function populateSearchFromVin(vehicle){
+    makeinput.classList.add("text-gray-500", "bg-gray-100");
+    modelinput.classList.add("text-gray-500", "bg-gray-100");
+    yearinput.classList.add("text-gray-500", "bg-gray-100");
+    makeinput.value = vehicle.Make;
+    modelinput.value = vehicle.Model;
+    yearinput.value = vehicle.ModelYear;
 
 }
 
 function displayRecallInfo(recalls) {
 
-    const container = document.querySelector("#recalls-container");
-
     container.innerHTML = "";
+    recallIdDisplay.innerHTML = "";
 
     if (!recalls || recalls.length === 0) {
         recallsMessage.classList.remove("default-hidden");
         recallsMessage.textContent = "No recalls found for this vehicle.";
+        recallCountDisplay.textContent = "0";
         return;
     }
 
-      
-
-
-   
-    recalls.forEach(recall => {
-    console.log(recall.NHTSACampaignNumber);
-    console.log(recall.Component);
-    console.log(recall.Summary);
-    console.log(recall.Remedy);
-
     recallCountDisplay.textContent = recalls.length;
 
-     recallIdDisplay.innerHTML = "";
-
+    // Build Recall ID list
     recalls.forEach(recall => {
-        const card = document.createElement("div");
-        card.className = "recall-card";
 
-        card.innerHTML = `
-            <h3>${recall.NHTSACampaignNumber}</h3>
-        `;
+        const recallLink = document.createElement("a");
 
-        recallIdDisplay.appendChild(card);
+        recallLink.href = "#";
+        recallLink.textContent = recall.NHTSACampaignNumber;
+        recallLink.className =
+            "block text-gray-600 hover:text-blue-800 hover:underline mb-2 cursor-pointer";
+
+        recallLink.addEventListener("click", (event) => {
+            event.preventDefault();
+
+            const selectedCard = document.getElementById(
+                `recall-${recall.NHTSACampaignNumber}`
+            );
+
+            if (selectedCard) {
+                container.prepend(selectedCard);
+            }
+        });
+
+        recallIdDisplay.appendChild(recallLink);
     });
 
-        container.innerHTML += `
-            <div class="border border-gray-300 rounded-lg bg-white shadow-sm p-4">
+    // Build Recall Detail Cards
+    recalls.forEach(recall => {
 
-                <h4 class="text-xl font-bold mb-3">
-                    Recall ${recall.NHTSACampaignNumber}
-                </h4>
+        console.log(recall.NHTSACampaignNumber);
+        console.log(recall.Component);
+        console.log(recall.Summary);
+        console.log(recall.Remedy);
 
-                <div class="mb-3">
-                    <strong>Component:</strong>
-                    ${recall.Component}
-                </div>
+        const recallCard = document.createElement("div");
 
-                <div class="mb-3">
-                    <strong>Summary:</strong>
-                    <p class="mt-1 text-gray-700">
-                        ${recall.Summary}
-                    </p>
-                </div>
+        recallCard.id = `recall-${recall.NHTSACampaignNumber}`;
 
-                <div>
-                    <strong>Remedy:</strong>
-                    <p class="mt-1 text-gray-700">
-                        ${recall.Remedy}
-                    </p>
-                </div>
+        recallCard.className =
+            "border border-gray-300 rounded-lg bg-white shadow-sm p-4 mb-4";
+
+        recallCard.innerHTML = `
+            <h4 class="text-xl font-bold mb-3">
+                Recall ${recall.NHTSACampaignNumber}
+            </h4>
+
+            <div class="mb-3">
+                <strong>Component:</strong>
+                ${recall.Component}
+            </div>
+
+            <div class="mb-3">
+                <strong>Summary:</strong>
+                <p class="mt-1 text-gray-700">
+                    ${recall.Summary}
+                </p>
+            </div>
+
+            <div>
+                <strong>Remedy:</strong>
+                <p class="mt-1 text-gray-700">
+                    ${recall.Remedy}
+                </p>
             </div>
         `;
+
+        container.appendChild(recallCard);
     });
-    return;
 }
 
 // Save the decoded vehicle to My Garage

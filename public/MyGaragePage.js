@@ -182,15 +182,26 @@ function displayServiceRecords(records) {
             
 
                 <div class="flex flex-col gap-2 items-center">
-                    <button class="px-3 py-1 border border-gray-400 rounded hover:bg-gray-100"
+
+                    <button
+                        class="px-3 py-1 border border-gray-400 rounded hover:bg-gray-100 flex items-center justify-center"
                         id="editService-Button${record.id}">
-                        Edit
+
+                        <img
+                            src="/media/Minimal Black Pencil Edit Icon.png"
+                            alt="Edit"
+                            class="w-7 h-7 object-contain"
+                        >
+
+                    </button>
+                    <button
+                        class="px-3 py-1 border border-gray-400 rounded hover:bg-red-100 flex items-center justify-center"
+                        id="deleteService-Button${record.id}">
+                        <img src="/media/Delete.png" alt="Delete" class="w-7 h-7 object-contain"
+                        >
+
                     </button>
 
-                    <button class="px-3 py-1 border border-gray-400 rounded hover:bg-red-100"
-                        id="deleteService-Button${record.id}">
-                        Delete
-                    </button>
                 </div>
             </div>
         `;
