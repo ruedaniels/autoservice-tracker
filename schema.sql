@@ -24,9 +24,9 @@ CREATE TABLE service_records (
 
 -- Sample vehicles
 INSERT INTO vehicles (nickname, make, model, year, vin, engine, current_mileage, last_oil_change_mileage) VALUES
-  ('Strawberry Turbo', 'Honda', 'Civic', 2018, '', '1.5L 4-cylinder', 64800, 60500),
-  ('Gumdrop GT', 'Hyundai', 'Elantra GT', 2015, '', '2.0L 4-cylinder', 96400, 91200),
-  ('Candy Kart', 'Subaru', 'Crosstrek', 2020, '', '2.0L 4-cylinder', 41300, 37800);
+  ('Daily Driver', 'Honda', 'Civic', 2018, '', '1.5L 4-cylinder', 64800, 60500),
+  ('Commuter', 'Hyundai', 'Elantra GT', 2015, '', '2.0L 4-cylinder', 96400, 91200),
+  ('Weekend Car', 'Subaru', 'Crosstrek', 2020, '', '2.0L 4-cylinder', 41300, 37800);
 
 -- Sample service records
 INSERT INTO service_records (vehicle_id, type, description, service_date, mileage, cost) VALUES
