@@ -323,7 +323,11 @@
                 v => v.nickname.toLowerCase() === vehicleName.trim().toLowerCase()
             );
 
-        
+            if (!vehicle) {
+                statusMessage.textContent = "No car with that nickname. Check My Garage for the exact name.";
+                return;
+            }
+
             const newServiceRecord = {
                 vehicle_id: vehicle.id,
                 type: document.querySelector("#service-type").value,
