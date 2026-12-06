@@ -4,7 +4,7 @@ AutoService Tracker is a full-stack web app that helps drivers keep their vehicl
 
 ## Project Status
 
-This project is in progress. The Express backend, the PostgreSQL database and the Home, Explore, My Garage and Add Vehicle pages are built. My Garage loads and deletes vehicles from the database, Add Vehicle saves new vehicles, and the scheduled maintenance check runs on My Garage. The Vehicle Details page, service record forms and editing vehicles are still in progress.
+This project is complete. Users can add, view, edit and delete vehicles, add, edit and delete service records, and run the scheduled maintenance check on My Garage. The Explore page decodes a VIN, finds safety recalls and can save a decoded vehicle to My Garage. Vehicle details are shown in a popup on My Garage instead of a separate page.
 
 ## Features
 
@@ -20,13 +20,12 @@ The maintenance check simulates how embedded systems in cars run tasks on a sche
 
 ## Pages
 
-| Page | File | Status |
+| Page | File | What it does |
 |---|---|---|
-| Home | `HomePage.html` | Built |
-| Explore | `ExplorePage.html` | Searches the NHTSA APIs for vehicle details and recalls |
-| My Garage | `MyGaragePage.html` | Loads and deletes vehicles from the database, runs the maintenance check |
-| Add/Edit Vehicle | `AddVehiclePage.html` | Saves new vehicles to the database |
-| Vehicle Details | Not created yet | In progress |
+| Home | `HomePage.html` | Welcome page with links to every page |
+| Explore | `ExplorePage.html` | Decodes a VIN, finds safety recalls and saves a decoded vehicle to My Garage |
+| My Garage | `MyGaragePage.html` | Lists vehicles with oil change status, has View, Edit and Delete buttons, shows and edits service records, and runs the maintenance check |
+| Add Vehicle | `AddVehiclePage.html` | Adds a new vehicle and adds service records to a vehicle by nickname |
 
 ## Tech Stack
 
@@ -57,7 +56,7 @@ This project uses two free NHTSA APIs. Neither needs an API key.
 
 ## How to Run It
 
-You'll need Git, Node.js, Docker Desktop and an internet connection.
+You will need Git, Node.js, Docker Desktop and an internet connection.
 
 1. Download the project and install its packages:
 
