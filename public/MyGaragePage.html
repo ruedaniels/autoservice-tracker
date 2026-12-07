@@ -94,12 +94,12 @@
             </div>
 
 
-            <div class="border border-gray-300 rounded-lg overflow-hidden">
+            <div class="border border-gray-300 rounded-lg overflow-x-auto">
 
                 <!-- Header -->
                 <div
                     class="grid grid-cols-[1.2fr_2fr_1fr_1fr_1fr_1.5fr]
-                    bg-gray-100 font-bold border-b border-gray-300"
+                    bg-gray-100 font-bold border-b border-gray-300 min-w-[800px]"
                 >
                     <div class="p-3 text-center">Nickname</div>
                     <div class="p-3 text-center">Vehicle</div>
@@ -110,7 +110,7 @@
                 </div>
 
                 <!-- Dynamic rows -->
-                <div id="vehicles-container" class="flex flex-col"></div>    
+                <div id="vehicles-container" class="flex flex-col min-w-[800px]"></div>    
             </div>
 
         </section>
@@ -202,10 +202,10 @@
             <section class="p-6 border-b">
                 <h1 class="text-4xl mb-6">Service Info</h1>
 
-                <div class="rounded-lg overflow-hidden border">
+                <div class="rounded-lg overflow-x-auto border">
                     <!-- Header -->
                     <div
-                        class="grid grid-cols-[1.5fr_3fr_1.5fr_1fr_1fr_1fr] bg-gray-700 text-white font-semibold px-4 py-3"
+                        class="grid grid-cols-[1.5fr_3fr_1.5fr_1fr_1fr_1fr] bg-gray-700 text-white font-semibold px-4 py-3 min-w-[700px]"
                     >
                         <div class="px-2 text-left">Type</div>
                         <div class="px-2 text-left">Description</div>
@@ -215,7 +215,7 @@
                         <div class="px-2 text-left">Actions</div>
                     </div>
                     <!-- Dynamic Content -->
-                    <div id="serviceRecordContainer"></div>
+                    <div id="serviceRecordContainer" class="min-w-[700px]"></div>
                 </div>
                 <div>
                     <p id="recordStatusMessage" class ="hidden"></p>
