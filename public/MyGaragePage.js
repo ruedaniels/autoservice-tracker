@@ -48,7 +48,9 @@ function displayVehicles(vehicles) {
                 class="grid grid-cols-[1.2fr_2fr_1fr_1fr_1fr_1.5fr]
                 items-center border-b border-gray-300"
             >
-                <div class="p-3 text-center">${vehicle.nickname}</div>
+                <div class="p-3 text-center">
+                    <a href="VehicleDetailsPage.html?id=${vehicle.id}" class="underline">${vehicle.nickname}</a>
+                </div>
 
                 <div class="p-3 text-center ">
                     ${vehicle.year} ${vehicle.make} ${vehicle.model}
