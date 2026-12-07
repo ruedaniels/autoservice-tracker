@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicle Details - AutoService Tracker</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen">
+
+    <!-- Header -->
+    <header>
+        <div class="bg-gray-700 text-white px-6 py-3">
+            <h1 class="text-3xl font-bold">
+                AutoService Tracker
+            </h1>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="bg-gray-300 border-b border-gray-400">
+            <ul class="flex flex-wrap text-xl">
+                <li>
+                    <a href="HomePage.html" class="block px-6 py-3 hover:bg-gray-200">
+                        Home
+                    </a>
+                </li>
+
+                <li>
+                    <a href="ExplorePage.html" class="block px-6 py-3 hover:bg-gray-200">
+                        Explore
+                    </a>
+                </li>
+
+                <li>
+                    <a href="MyGaragePage.html" class="block px-6 py-3 hover:bg-gray-200">
+                        My Garage
+                    </a>
+                </li>
+
+                <li>
+                    <a href="AddVehiclePage.html" class="block px-6 py-3 hover:bg-gray-200">
+                        Add Vehicle & Service Record
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="p-6">
+
+        <a href="MyGaragePage.html" class="text-xl underline">
+            Back to My Garage
+        </a>
+
+        <h2 class="text-5xl font-bold my-6">
+            Vehicle Details
+        </h2>
+
+        <p id="status-message" class="text-xl mb-6"></p>
+
+        <!-- Vehicle Info Card -->
+        <section class="border border-gray-400 bg-white mb-6">
+
+            <div class="bg-gray-200 border-b border-gray-400 p-3">
+                <h3 class="text-2xl font-bold">
+                    Vehicle Information
+                </h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-[250px_1fr] gap-3 p-4 text-xl">
+                <p class="font-bold">Nickname</p>
+                <p id="nickname">-</p>
+
+                <p class="font-bold">Vehicle</p>
+                <p id="vehicle-name">-</p>
+
+                <p class="font-bold">VIN</p>
+                <p id="vin">-</p>
+
+                <p class="font-bold">Engine</p>
+                <p id="engine">-</p>
+
+                <p class="font-bold">Current Mileage</p>
+                <p id="current-mileage">-</p>
+
+                <p class="font-bold">Last Oil Change</p>
+                <p id="oil-change-mileage">-</p>
+
+                <p class="font-bold">Status</p>
+                <p id="oil-status">-</p>
+            </div>
+        </section>
+
+        <!-- Service Records Card -->
+        <section class="border border-gray-400 bg-white">
+
+            <div class="bg-gray-200 border-b border-gray-400 p-3">
+                <h3 class="text-2xl font-bold">
+                    Service Records
+                </h3>
+            </div>
+
+            <div id="records-list" class="p-4 text-xl"></div>
+        </section>
+
+    </main>
+
+    <footer class="text-center py-10 text-gray-600 text-xl">
+        AutoService Tracker • CIS 355 • Gannon University • Fall 2026
+    </footer>
+
+    <script>
+        "use strict";
+
+        const statusMessage = document.querySelector("#status-message");
+        const recordsList = document.querySelector("#records-list");
+
+        // Get the id from the link, like VehicleDetailsPage.html?id=1
+        const params = new URLSearchParams(window.location.search);
+        const vehicleId = params.get("id");
+
+        // Get one vehicle from the server
+        async function loadVehicle() {
+            try {
+                const response = await fetch(`/api/vehicles/${vehicleId}`);
+
+                if (response.status === 404) {
+                    statusMessage.textContent = "Vehicle not found. Go back to My Garage and pick a car.";
+                    return;
+                }
+
+                if (!response.ok) {
+                    throw new Error("Could not load vehicle");
+                }
+
+                const vehicle = await response.json();
+                displayVehicle(vehicle);
+                loadServiceRecords();
+            } catch (error) {
+                statusMessage.textContent = "Could not load this vehicle. Please try again.";
+            }
+        }
+
+        // Show the vehicle's info on the page
+        function displayVehicle(vehicle) {
+            document.querySelector("#nickname").textContent = vehicle.nickname || "-";
+            document.querySelector("#vehicle-name").textContent = `${vehicle.year} ${vehicle.make} ${vehicle.model}`;
+            document.querySelector("#vin").textContent = vehicle.vin || "-";
+            document.querySelector("#engine").textContent = vehicle.engine || "-";
+            document.querySelector("#current-mileage").textContent = vehicle.current_mileage.toLocaleString();
+            document.querySelector("#oil-change-mileage").textContent = vehicle.last_oil_change_mileage.toLocaleString();
+
+            const oilStatus = document.querySelector("#oil-status");
+            const milesSinceOilChange = vehicle.current_mileage - vehicle.last_oil_change_mileage;
+
+            if (milesSinceOilChange >= 5000) {
+                oilStatus.textContent = "Oil change due";
+                oilStatus.className = "bg-red-200 rounded px-2 w-fit";
+            } else {
+                oilStatus.textContent = "OK";
+                oilStatus.className = "bg-green-200 rounded px-2 w-fit";
+            }
+        }
+
+        // Get this vehicle's service records from the server
+        async function loadServiceRecords() {
+            try {
+                const response = await fetch(`/api/vehicles/${vehicleId}/service-records`);
+
+                if (!response.ok) {
+                    throw new Error("Could not load service records");
+                }
+
+                const records = await response.json();
+                displayServiceRecords(records);
+            } catch (error) {
+                recordsList.textContent = "Could not load service records. Please try again.";
+            }
+        }
+
+        // Show each service record as a card
+        function displayServiceRecords(records) {
+            recordsList.innerHTML = "";
+
+            if (records.length === 0) {
+                recordsList.textContent = "No service records yet.";
+                return;
+            }
+
+            records.forEach((record) => {
+                const card = document.createElement("div");
+                card.className = "border-b border-gray-300 py-3";
+
+                const title = document.createElement("p");
+                title.className = "font-bold";
+                title.textContent = `${record.type}: ${record.description}`;
+
+                const details = document.createElement("p");
+                const serviceDate = new Date(record.service_date).toLocaleDateString();
+                details.textContent = `${serviceDate} • ${record.mileage.toLocaleString()} miles • $${Number(record.cost).toFixed(2)}`;
+
+                card.appendChild(title);
+                card.appendChild(details);
+                recordsList.appendChild(card);
+            });
+        }
+
+        loadVehicle();
+    </script>
+</body>
+</html>
