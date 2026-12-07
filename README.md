@@ -4,7 +4,7 @@ AutoService Tracker is a full-stack web app that helps drivers keep their vehicl
 
 ## Project Status
 
-This project is complete. Users can add, view, edit and delete vehicles, add, edit and delete service records, and run the scheduled maintenance check on My Garage. The Explore page decodes a VIN, finds safety recalls and can save a decoded vehicle to My Garage. Vehicle details are shown in a popup on My Garage instead of a separate page.
+This project is complete. Users can add, view, edit and delete vehicles, add, edit and delete service records, and run the scheduled maintenance check on My Garage. The Explore page decodes a VIN, finds safety recalls and can save a decoded vehicle to My Garage. Clicking a vehicle's nickname on My Garage opens its Vehicle Details page.         
 
 ## Features
 
@@ -25,6 +25,7 @@ The maintenance check simulates how embedded systems in cars run tasks on a sche
 | Home | `HomePage.html` | Welcome page with links to every page |
 | Explore | `ExplorePage.html` | Decodes a VIN, finds safety recalls and saves a decoded vehicle to My Garage |
 | My Garage | `MyGaragePage.html` | Lists vehicles with oil change status, has View, Edit and Delete buttons, shows and edits service records, and runs the maintenance check |
+| Vehicle Details | `VehicleDetailsPage.html` | Shows one vehicle's info, oil change status and service records |
 | Add Vehicle | `AddVehiclePage.html` | Adds a new vehicle and adds service records to a vehicle by nickname |
 
 ## Tech Stack
