@@ -1,5 +1,5 @@
 "use strict";
-
+// gets a lsit of vehicles back from the db
 function fetchMyGarageVehicles() {
     fetch("/api/vehicles")
     .then(response => response.json())
@@ -10,7 +10,7 @@ function fetchMyGarageVehicles() {
     })
     .catch(error => console.error(error));
 }
-
+// fetches service record based on id
 function fetchMyServiceRecords(vehicleId) {
     fetch(`/api/service-records/${vehicleId}`)
     .then(response => response.json())
@@ -24,13 +24,13 @@ function fetchMyServiceRecords(vehicleId) {
 
 fetchMyGarageVehicles();
 
-
+// displays the vehicle 
 function displayVehicles(vehicles) {
     const container = document.querySelector("#vehicles-container");
 
     container.innerHTML = "";
     
-
+// creates a for each for each vehical element
     vehicles.forEach(vehicle => {
         
         const milesSinceOilChange = vehicle.current_mileage - vehicle.last_oil_change_mileage;
@@ -42,7 +42,7 @@ function displayVehicles(vehicles) {
             status = "Oil change due";
             statusClass = "bg-red-200 rounded";
         }
-
+// writes the html for the saved vehicles
         container.innerHTML += `
             <div
                 class="grid grid-cols-[1.2fr_2fr_1fr_1fr_1fr_1.5fr]
@@ -95,7 +95,7 @@ function displayVehicles(vehicles) {
             </div>
         `;
     });
-
+// button logic for each vehicle element
     vehicles.forEach(vehicle => {
         const viewButton = document.querySelector(`#view-Button${vehicle.id}`);
         const editButton = document.querySelector(`#edit-Button${vehicle.id}`);
@@ -117,7 +117,7 @@ function displayVehicles(vehicles) {
     
 }
 
-
+// logic for the view vehicle element
 const XoutButton = document.querySelector("#Xout");
 const vehicleDetailsContainer = document.querySelector("#vehicleDetailsContainer");
 
@@ -139,11 +139,12 @@ const engineType = document.querySelector("#engineType");
 const serviceRecord = document.querySelector("#serviceRecordContainer");
 
 let currentVehicleId = null
+// view vehicle element
 function viewVehicle(vehicle) {
     currentVehicleId = vehicle.id;
     console.log(`View vehicle with ID: ${vehicle.id}`);
     console.log(vehicle);
-
+// gets a list of vehicle details or sets it to a unkown
     vehicleDetailsContainer.classList.remove("hidden");
     vehicleNickName.textContent = vehicle.nickname || "-";
     vehicleVin.textContent = vehicle.vin || "-";
@@ -156,7 +157,7 @@ function viewVehicle(vehicle) {
 
     fetchMyServiceRecords(vehicle.id)
 }
-
+// creates the service records 
 function displayServiceRecords(records) {
     serviceRecord.innerHTML = "";
     console.log(records);
@@ -171,9 +172,10 @@ function displayServiceRecords(records) {
     }
 
 
-
+// pulls the service records
     records.forEach(record => {
         const serviceDate = new Date(record.service_date).toLocaleDateString();
+        // creates the service record page for each service record
         serviceRecord.innerHTML += `
             <div class="grid grid-cols-[1.5fr_3fr_1.5fr_1fr_1fr_1fr] px-4 py-3 border-b items-center">
                 <div class="px-2">${record.type}</div>
@@ -208,7 +210,7 @@ function displayServiceRecords(records) {
             </div>
         `;
     });
-
+    // makes the buttons for each service record
     records.forEach(record => {
         const editButton = document.querySelector(`#editService-Button${record.id}`);
         const deleteButton = document.querySelector(`#deleteService-Button${record.id}`)
@@ -375,7 +377,7 @@ editServiceForm.addEventListener("submit", async (event) => {
     }
 });
 
-
+//delete logic for service records 
 async function deleteService(id) {
     try {
         const response = await fetch(`/api/service-records/${id}`, {

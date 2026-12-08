@@ -20,6 +20,7 @@ const recallCountDisplay = document.querySelector("#recall-count");
 const recallIdDisplay = document.querySelector("#recall-id");
 const vinErrorMessage = document.querySelector("#vinErrorMessage")
 
+// action listner for the decode vin
 decodeVinButton.addEventListener("click", (event) => {
     event.preventDefault();
 
@@ -35,6 +36,7 @@ decodeVinButton.addEventListener("click", (event) => {
     
 });
 
+//action listener for make modle and year
 searchByMakeModelYearButton.addEventListener("click", (event) => {
     event.preventDefault();
 
@@ -52,6 +54,7 @@ searchByMakeModelYearButton.addEventListener("click", (event) => {
 const recalStatusMessage = document.getElementById("recalStatusMessage");
 const recalMessageText = document.getElementById("recalMessageText"); 
 const container = document.querySelector("#recalls-container");
+//api fetch for vehicle recal. takes in make model year
 function fetchVehicleByMakeModelYear(make, model, year) {
     container.innerHTML = "";
     recallCountDisplay.textContent = "0"
@@ -97,7 +100,7 @@ function fetchVehicleByMakeModelYear(make, model, year) {
     });
 }
 
-
+// fetch vehicle vin for the decode vin feature
 function fetchVehicle(vin) {
 
     fetch(`https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/${vin}?format=json`)
@@ -122,7 +125,7 @@ function fetchVehicle(vin) {
 }
 
 
-
+// tells the api waht data fileds to pull in
 function displayVehicleInfo(vehicle) {
     makeDisplay.textContent = vehicle.Make || "-";
     modelDisplay.textContent = vehicle.Model || "-";
@@ -131,7 +134,7 @@ function displayVehicleInfo(vehicle) {
 }
 
 
-
+// auto popultes the recall search from vin number 
 function populateSearchFromVin(vehicle){
     makeinput.classList.add("text-gray-500", "bg-gray-100");
     modelinput.classList.add("text-gray-500", "bg-gray-100");
