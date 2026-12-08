@@ -110,7 +110,7 @@ function fetchVehicleByMakeModelYear(make, model, year) {
 // fetch vehicle vin for the decode vin feature
 function fetchVehicle(vin) {
 
-    fetch(`htttps://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/${vin}?format=json`)
+    fetch(`https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/${vin}?format=json`)
     .then(response => {
         if (!response.ok) {
             throw new Error("API Error");
