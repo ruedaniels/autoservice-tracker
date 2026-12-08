@@ -5,15 +5,19 @@ const app = express();
 const pool = require("./db");
 const PORT = 4000;
 
+// Read JSON from forms into req.body
 app.use(express.json());
 
+// Serve the pages in the public folder
 app.use(express.static("public"));
 
+// READ: all vehicles
 app.get("/api/vehicles", async (req, res) => {
     const result = await pool.query("SELECT * FROM vehicles ORDER BY id");
     res.json(result.rows);
 });
 
+// READ: one vehicle, 404 if missing
 app.get("/api/vehicles/:id", async (req, res) => {
     const id = Number(req.params.id);
     const result = await pool.query("SELECT * FROM vehicles WHERE id = $1", [id]);
@@ -25,6 +29,7 @@ app.get("/api/vehicles/:id", async (req, res) => {
     res.json(result.rows[0]);
 });
 
+// CREATE: validate, then insert ($1 stops SQL injection)
 app.post("/api/vehicles", async (req, res) => {
     const nickname = req.body.nickname;
     const make = req.body.make;
@@ -59,6 +64,7 @@ app.post("/api/vehicles", async (req, res) => {
     res.status(201).json(result.rows[0]);
 });
 
+// UPDATE: same checks, then update by id
 app.put("/api/vehicles/:id", async (req, res) => {
     const id = Number(req.params.id);
     const nickname = req.body.nickname;
@@ -98,6 +104,7 @@ app.put("/api/vehicles/:id", async (req, res) => {
     res.json(result.rows[0]);
 });
 
+// DELETE: remove a vehicle (its records go too)
 app.delete("/api/vehicles/:id", async (req, res) => {
     const id = Number(req.params.id);
     const result = await pool.query("DELETE FROM vehicles WHERE id = $1 RETURNING *", [id]);
@@ -110,6 +117,7 @@ app.delete("/api/vehicles/:id", async (req, res) => {
 });
 
 
+// READ: one vehicle's service records
 app.get("/api/vehicles/:id/service-records", async (req, res) => {
     const vehicleId = Number(req.params.id);
     const result = await pool.query(
@@ -119,6 +127,7 @@ app.get("/api/vehicles/:id/service-records", async (req, res) => {
     res.json(result.rows);
 });
 
+// CREATE: service record, vehicle must exist
 app.post("/api/vehicles/:id/service-records", async (req, res) => {
     const vehicleId = Number(req.params.id);
     const type = req.body.type;
@@ -158,6 +167,7 @@ app.post("/api/vehicles/:id/service-records", async (req, res) => {
 });
 
 
+// UPDATE: one service record
 app.put("/api/service-records/:id", async (req, res) => {
     const id = Number(req.params.id);
     const type = req.body.type;
@@ -194,6 +204,7 @@ app.put("/api/service-records/:id", async (req, res) => {
     res.json(result.rows[0]);
 });
 
+// DELETE: one service record
 app.delete("/api/service-records/:id", async (req, res) => {
     const id = Number(req.params.id);
     const result = await pool.query("DELETE FROM service_records WHERE id = $1 RETURNING *", [id]);
@@ -205,12 +216,13 @@ app.delete("/api/service-records/:id", async (req, res) => {
     res.json(result.rows[0]);
 });
 
-// If something goes wrong with the database, send a simple message
+// If something goes wrong with the database, send an error message
 app.use((err, req, res, next) => {
     console.log(err.message);
     res.status(500).json({ message: "Something went wrong" });
 });
 
+// Home page is the default
 app.get("/", (req, res) => {
     res.sendFile(__dirname + "/public/HomePage.html");
 });
@@ -224,6 +236,7 @@ app.get("/api/service-records/:id", async (req, res) => {
     res.json(result.rows);
 });
 
+// Start the server on port 4000
 app.listen(PORT, () => {
   console.log(`Server is running on http://localhost:${PORT}`);
 });
