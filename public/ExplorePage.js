@@ -55,6 +55,7 @@ const recalStatusMessage = document.getElementById("recalStatusMessage");
 const recalMessageText = document.getElementById("recalMessageText"); 
 const container = document.querySelector("#recalls-container");
 //api fetch for vehicle recal. takes in make model year
+// uses nhtsa.gv 
 function fetchVehicleByMakeModelYear(make, model, year) {
     container.innerHTML = "";
     recallCountDisplay.textContent = "0"
@@ -63,11 +64,12 @@ function fetchVehicleByMakeModelYear(make, model, year) {
         `https://api.nhtsa.gov/recalls/recallsByVehicle?make=${make}&model=${model}&modelYear=${year}`
     )
     .then(async response => {
-
-        if (!response.ok) {
-            throw new Error("Invalid make, model, or year. Please check the vehicle information and try again.");
+        if(response.status === 400){
+             throw new Error("Invalid");
         }
-
+        if (!response.ok) {
+            throw new Error("API Error");
+        }
         return response.json();
     })
     .then(data => {
@@ -96,7 +98,12 @@ function fetchVehicleByMakeModelYear(make, model, year) {
         recalMessageText.classList.remove("text-green-500");
         recalMessageText.classList.add("text-red-500");
         recalMessageText.classList.remove("hidden");
+        if(error.message === "Invalid"){
         recalMessageText.textContent ="Invalid make, model, or year. Please check the vehicle information and try again.";
+        }
+        else{
+            recalMessageText.textContent ="Unable to connect to the recall service. Please try again later.";
+        }
     });
 }
 
@@ -104,24 +111,47 @@ function fetchVehicleByMakeModelYear(make, model, year) {
 function fetchVehicle(vin) {
 
     fetch(`https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/${vin}?format=json`)
-        .then(response => response.json())
-        .then(data => {
+    .then(response => {
+        if (!response.ok) {
+            throw new Error("API Error");
+        }
 
-            if (!data.Results || data.Results.length === 0) {
-                alert("Vehicle not found.");
-                return;
-            }
+        return response.json();
+    })
+    .then(data => {
 
-            const vehicle = data.Results[0];
+        if (!data.Results || data.Results.length === 0) {
+            alert("Vehicle not found.");
+            return;
+        }
 
-            console.log(vehicle);
+        const vehicle = data.Results[0];
 
-            displayVehicleInfo(vehicle);
-            populateSearchFromVin(vehicle);
-        })
-        .catch(error => {
-            console.error("Error fetching VIN:", error);
-        });
+        if (
+        !vehicle.Make ||
+        !vehicle.Model ||
+        !vehicle.ModelYear
+        ) {
+        throw new Error("Vehicle Not Found");
+        }
+
+        console.log(vehicle);
+
+        displayVehicleInfo(vehicle);
+        populateSearchFromVin(vehicle);
+    })
+    .catch(error => {
+        console.error("Error fetching VIN:", error);
+        if(error.message === "Vehicle Not Found"){
+             vinErrorMessage.classList.remove("hidden")
+             vinErrorMessage.textContent = "No Vehicle Information with that vin"
+             clearVehicleInfo()
+        }else{
+             vinErrorMessage.classList.remove("hidden")
+             vinErrorMessage.textContent = "Unable to connect to the vehicle lookup. Please try again later." 
+             clearVehicleInfo()
+        }
+    });
 }
 
 
@@ -268,3 +298,14 @@ saveButton.addEventListener("click", async () => {
         saveMessage.textContent = "Could not save the vehicle. Please try again.";
     }
 });
+
+function clearVehicleInfo() {
+    makeDisplay.textContent = "";
+    modelDisplay.textContent = "";
+    yearDisplay.textContent = "";
+    engineDisplay.textContent = "";
+
+    makeinput.value = "";
+    modelinput.value = "";
+    yearinput.value = "";
+}
